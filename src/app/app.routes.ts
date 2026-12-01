@@ -11,16 +11,16 @@ import { Yahoo } from './yahoo/yahoo';
 
 export const routes: Routes = [
     {path:"", component:Home},
-    {path:"about", component:About},
-    {path:"about/:id/:name", component:About},
+    {path:"about", loadComponent : ()=>import('./pages/about/about').then((c)=>c.About)},
+    // {path:"about/:id/:name", component:About},
     {path:"contact", component:Contact,
         children : [
-            {path:"signup",component:Signup},
+            {path:"signup",loadComponent : ()=>import('./signup/signup').then((c)=>c.Signup)},
             {path:"yahoo", component:Yahoo}
         ]
     },
-    {path:"login", component:Login},
-    {path:"profile", component:Profile},
+    {path:"login", loadComponent : ()=>import('./login/login').then((c)=>c.Login)},
+    {path:"profile", loadComponent : ()=>import('./pages/profile/profile').then((c)=>c.Profile)},
     {path:"**", component:PageNotFound},
 
 ];
