@@ -8,6 +8,7 @@ import { profile } from 'console';
 import { Profile } from './pages/profile/profile';
 import { Signup } from './signup/signup';
 import { Yahoo } from './yahoo/yahoo';
+import { ReactiveForm } from './ReactiveForm/reactive-form/reactive-form';
 
 export const routes: Routes = [
     {path:"", component:Home},
@@ -21,6 +22,7 @@ export const routes: Routes = [
     },
     {path:"login", loadComponent : ()=>import('./login/login').then((c)=>c.Login)},
     {path:"profile", loadComponent : ()=>import('./pages/profile/profile').then((c)=>c.Profile)},
-    {path:"**", component:PageNotFound},
+    {path:"form", component: ReactiveForm},
+    {path:"**", component:PageNotFound}
 
 ];

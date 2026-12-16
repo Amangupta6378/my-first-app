@@ -8,11 +8,13 @@ import { Child } from './child/child';
 import { DisplayCounter } from './display-counter/display-counter';
 import { ControlCounter } from './control-counter/control-counter';
 import { Header } from './pages/header/header';
+import { Protduct } from './services/protduct';
+import { Product } from './services/product-data-type';
 
 
 
 @Component({
-  imports: [RouterOutlet,  FormsModule, Child, DisplayCounter, ControlCounter, RouterLink, Header],
+  imports: [RouterOutlet,  FormsModule, Child, DisplayCounter, ControlCounter, RouterLink, Header]
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -188,12 +190,12 @@ export class App {
 // age = signal(30)
 
 
-userName = signal("Aman Gupta")
+// userName = signal("Aman Gupta")
 
-users = signal(["Peter","Hari", "Shankar","Radha"])
-newUser = signal("");
+// users = signal(["Peter","Hari", "Shankar","Radha"])
+// newUser = signal("");
 
-selectedUserName = signal('')
+// selectedUserName = signal('')
 
 
 // addUser(){
@@ -201,18 +203,33 @@ selectedUserName = signal('')
 //   this.newUser.set('')
 // }
 
-addUser(){
-  this.users.update((data)=>([...data, this.newUser()]))
-  this.newUser.set('')
-}
+// addUser(){
+//   this.users.update((data)=>([...data, this.newUser()]))
+//   this.newUser.set('')
+// }
 
-selectedUser(name:string){
-  // console.log(name);
-  this.selectedUserName.set(name)
-}
+// selectedUser(name:string){
+//   // console.log(name);
+//   this.selectedUserName.set(name)
+// }
 
-deleteUser(name:string){
-  this.users.update((data)=>data.filter((item)=>item != name))
+// deleteUser(name:string){
+//   this.users.update((data)=>data.filter((item)=>item != name))
+// }
+
+
+
+// API
+
+constructor( private productService : Protduct){}
+
+productData = signal<Product[]|undefined>(undefined)
+
+ngOnInit(){
+  this.productService.getProducts().subscribe((data)=>{
+    // console.log(data.products);
+    this.productData.set(data.products)
+  })
 }
 
 

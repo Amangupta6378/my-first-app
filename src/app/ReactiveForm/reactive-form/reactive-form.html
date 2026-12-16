@@ -1,0 +1,48 @@
+<p>reactive-form works!</p>
+<!-- 
+<ul>
+    <li>Email is : {{email.value}}</li>
+    <li>Password is : {{password.value}}</li>
+</ul>
+
+<input type="text" placeholder="Enter your email.." [formControl]="email"/>
+<br>
+<input type="text" placeholder="Enter your password.." [formControl]="password"/>
+<br>
+<button (click)="showData()">Show Data</button>
+<button (click)="resetData()">Reset</button> -->
+
+<ul>
+    <li>Name is :{{loginform.value.name}}</li>
+    <li>Email is :{{loginform.value.email}}</li>
+    <li>Passowrd is :{{loginform.value.password}}</li>
+</ul>
+
+<form [formGroup]="loginform" method="post" (ngSubmit)="handleProfile()">
+    <input type="text" formControlName="name" placeholder="enter your name.."/>
+    @if(name?.hasError('required') ){
+        <span class="error">This input field is required.</span>
+    }
+    @if(name?.errors?.['maxlength'] && name?.touched){
+        <span class="error">This name is invalid.</span>
+    }
+    <br>
+    <input type="text" formControlName="email" placeholder="enter your emial.."/>
+     @if(email?.hasError('required') ){
+        <span class="error">This email field is required.</span>
+    }
+    @if(email?.errors?.['email'] && email?.touched){
+        <span class="error">This email is invalid.</span>
+    }
+    <br>
+    <input type="text" formControlName="password" placeholder="enter your password.."/>
+     @if(password?.hasError('required') ){
+        <span class="error">This password field is required.</span>
+    }
+    @if(password?.errors?.['minlength'] && password?.touched){
+        <span class="error">This password should be minimum 8 characters.</span>
+    }
+    <br>
+    <button [disabled]="loginform.invalid">Submit</button>
+
+</form>

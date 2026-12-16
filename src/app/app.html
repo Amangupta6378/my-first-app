@@ -240,5 +240,29 @@ placeholder="Enter new name.."
 
 
 
-<app-header></app-header>
-  <router-outlet></router-outlet>
+<!-- <app-header></app-header>
+  <router-outlet></router-outlet> -->
+
+
+<h1>Product Lists</h1>
+
+
+  @for(product of productData(); track product.id){
+    <ul>
+      <li>
+        <img src={{product.thumbnail}}/>
+      </li>
+      <li>
+        <h3>Id is : {{product.id}}</h3>
+      </li>
+      <li>
+        <h4>Title is : {{product.title}}</h4>
+      </li>
+      <li>
+        <h5>Price is : {{product.price}}</h5>
+      </li>
+      <li>
+        category is : {{product.category}}
+      </li>
+    </ul>
+  }
