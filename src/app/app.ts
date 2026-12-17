@@ -14,7 +14,7 @@ import { Product } from './services/product-data-type';
 
 
 @Component({
-  imports: [RouterOutlet,  FormsModule, Child, DisplayCounter, ControlCounter, RouterLink, Header]
+  imports: [RouterOutlet,  FormsModule, Child, DisplayCounter, ControlCounter, RouterLink, Header],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -223,12 +223,12 @@ export class App {
 
 constructor( private productService : Protduct){}
 
-productData = signal<Product[]|undefined>(undefined)
+productData = signal<any>([])
 
 ngOnInit(){
   this.productService.getProducts().subscribe((data)=>{
-    // console.log(data.products);
-    this.productData.set(data.products)
+    console.log(data.users);
+    this.productData.set(data)
   })
 }
 

@@ -7,11 +7,11 @@ import { Product } from './product-data-type';
 })
 
 export class Protduct {
-    apiUrl = 'https://dummyjson.com/products'
+    apiUrl = 'http://localhost:3000/users'
   
     constructor(private http: HttpClient){}
 
     getProducts(){
-        return this.http.get<Product>(this.apiUrl)
+        return this.http.get<any>(this.apiUrl)
     }
 }
